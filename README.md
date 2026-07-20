@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Café de Flores — Landing Page & Menu
 
-## Getting Started
+Este es un proyecto construido con [Next.js](https://nextjs.org/) (App Router), TypeScript, y Tailwind CSS (v4) para **Café Aurora**, una cafetería de especialidad.
 
-First, run the development server:
+## 🚀 Tecnologías
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Framework**: Next.js 14+ (App Router)
+- **Lenguaje**: TypeScript estricto
+- **Estilos**: Tailwind CSS (v4) con Custom Theme (`@theme inline`)
+- **Fuentes**: `next/font` (Fraunces & Inter)
+- **Emails**: Resend API (para el formulario de contacto)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 📦 Estructura del Proyecto
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `app/`: Rutas, Layout principal y API endpoints (`/api/contact`, `/api/newsletter`).
+- `components/`: Componentes UI reutilizables (Navbar, Hero, MenuSection, ChatbotWidget, etc.).
+- `data/`: Datos estáticos del sitio, catálogo de productos y reglas del chatbot.
+- `hooks/`: Custom hooks, incluyendo el hook desacoplado del chatbot (`useChatbot.ts`).
+- `lib/`: Utilidades (generador de enlaces de WhatsApp).
+- `types/`: Definiciones de interfaces TypeScript globales.
+- `public/`: Assets estáticos (imágenes de galería y productos).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛠️ Configuración Local
 
-## Learn More
+1. Instala las dependencias:
+   ```bash
+   npm install
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. Configura las variables de entorno:
+   Copia el archivo `.env.example` y renómbralo a `.env.local`:
+   ```bash
+   cp .env.example .env.local
+   ```
+   Asegúrate de llenar los valores necesarios (API key de Resend, Número de WhatsApp).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. Corre el servidor de desarrollo:
+   ```bash
+   npm run dev
+   ```
+   Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## ☁️ Despliegue en Vercel
 
-## Deploy on Vercel
+La forma más sencilla de desplegar esta aplicación es a través de [Vercel](https://vercel.com/):
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Sube tu repositorio a GitHub.
+2. Entra a Vercel y selecciona "Add New Project".
+3. Importa tu repositorio de GitHub.
+4. En la sección "Environment Variables", agrega:
+   - `RESEND_API_KEY`
+   - `RESEND_FROM_EMAIL`
+   - `CONTACT_EMAIL`
+   - `NEXT_PUBLIC_WHATSAPP_NUMBER`
+5. Haz clic en "Deploy".
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Para configurar el dominio personalizado, revisa el archivo `GUIA-CLIENTE.md` que incluye instrucciones detalladas de DNS.
+
+## 🤖 Chatbot
+
+El componente `ChatbotWidget` actualmente utiliza un motor basado en reglas (FAQ) definido en `data/site-content.ts`. La arquitectura en `hooks/useChatbot.ts` está diseñada para ser fácilmente reemplazable por una integración real con una API (como OpenAI o Claude) en el futuro, modificando únicamente la función `getResponse`.
