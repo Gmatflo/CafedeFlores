@@ -1,61 +1,100 @@
-# Café de Flores — Landing Page & Menu
+# ☕ Café de Flores
 
-Este es un proyecto construido con [Next.js](https://nextjs.org/) (App Router), TypeScript, y Tailwind CSS (v4) para **Café Aurora**, una cafetería de especialidad.
+Una landing page moderna, elegante y totalmente responsive para una cafetería de especialidad. Este proyecto está pensado para mostrar la identidad de marca, destacar el menú, reforzar la confianza del cliente y convertir visitas en pedidos.
 
-## 🚀 Tecnologías
+## ✨ Características
 
-- **Framework**: Next.js 14+ (App Router)
-- **Lenguaje**: TypeScript estricto
-- **Estilos**: Tailwind CSS (v4) con Custom Theme (`@theme inline`)
-- **Fuentes**: `next/font` (Fraunces & Inter)
-- **Emails**: Resend API (para el formulario de contacto)
+- Diseño moderno y visualmente atractivo
+- Sección Hero con identidad de marca
+- Catálogo de productos y menú destacado
+- Testimonios de clientes
+- Formulario de contacto y suscripción a newsletter
+- Integración con WhatsApp para pedidos rápidos
+- Ubicación, horarios y mapa embebido
+- Chatbot de soporte basado en reglas
 
-## 📦 Estructura del Proyecto
+## 🛠️ Tecnologías utilizadas
 
-- `app/`: Rutas, Layout principal y API endpoints (`/api/contact`, `/api/newsletter`).
-- `components/`: Componentes UI reutilizables (Navbar, Hero, MenuSection, ChatbotWidget, etc.).
-- `data/`: Datos estáticos del sitio, catálogo de productos y reglas del chatbot.
-- `hooks/`: Custom hooks, incluyendo el hook desacoplado del chatbot (`useChatbot.ts`).
-- `lib/`: Utilidades (generador de enlaces de WhatsApp).
-- `types/`: Definiciones de interfaces TypeScript globales.
-- `public/`: Assets estáticos (imágenes de galería y productos).
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- Resend para correos
+- ESLint + Next.js config
 
-## 🛠️ Configuración Local
+## 📁 Estructura del proyecto
+
+```text
+app/              # Rutas, layout principal y API routes
+components/      # Componentes reutilizables del sitio
+data/            # Contenido estático, productos y reglas del chatbot
+hooks/           # Hooks personalizados
+lib/             # Utilidades auxiliares
+public/          # Imágenes y assets estáticos
+types/           # Tipos TypeScript
+```
+
+## ▶️ Inicio rápido
 
 1. Instala las dependencias:
-   ```bash
-   npm install
-   ```
 
-2. Configura las variables de entorno:
-   Copia el archivo `.env.example` y renómbralo a `.env.local`:
-   ```bash
-   cp .env.example .env.local
-   ```
-   Asegúrate de llenar los valores necesarios (API key de Resend, Número de WhatsApp).
+```bash
+npm install
+```
 
-3. Corre el servidor de desarrollo:
-   ```bash
-   npm run dev
-   ```
-   Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
+2. Crea tu archivo de variables de entorno:
 
-## ☁️ Despliegue en Vercel
+```bash
+cp .env.example .env.local
+```
 
-La forma más sencilla de desplegar esta aplicación es a través de [Vercel](https://vercel.com/):
+3. Completa las variables necesarias, por ejemplo:
 
-1. Sube tu repositorio a GitHub.
-2. Entra a Vercel y selecciona "Add New Project".
-3. Importa tu repositorio de GitHub.
-4. En la sección "Environment Variables", agrega:
-   - `RESEND_API_KEY`
-   - `RESEND_FROM_EMAIL`
-   - `CONTACT_EMAIL`
-   - `NEXT_PUBLIC_WHATSAPP_NUMBER`
-5. Haz clic en "Deploy".
+```env
+RESEND_API_KEY=tu_api_key
+RESEND_FROM_EMAIL=tu_email_verificado
+CONTACT_EMAIL=contacto@tuempresa.com
+NEXT_PUBLIC_WHATSAPP_NUMBER=51999999999
+NEXT_PUBLIC_MAPS_EMBED_URL=https://maps.google.com/...
+```
 
-Para configurar el dominio personalizado, revisa el archivo `GUIA-CLIENTE.md` que incluye instrucciones detalladas de DNS.
+4. Ejecuta el proyecto en modo desarrollo:
+
+```bash
+npm run dev
+```
+
+Abre http://localhost:3000 para ver la página.
+
+## 🧪 Scripts disponibles
+
+```bash
+npm run dev     # inicia el servidor de desarrollo
+npm run build   # genera la versión de producción
+npm run start   # levanta la app compilada
+npm run lint    # revisa el código con ESLint
+```
+
+## ☁️ Despliegue
+
+Este proyecto está preparado para desplegarse en Vercel de forma rápida:
+
+1. Sube el repositorio a GitHub
+2. Crea un nuevo proyecto en Vercel
+3. Importa el repositorio
+4. Agrega las variables de entorno requeridas
+5. Haz clic en Deploy
+
+Para configurar un dominio personalizado, revisa el archivo [GUIA-CLIENTE.md](GUIA-CLIENTE.md).
 
 ## 🤖 Chatbot
 
-El componente `ChatbotWidget` actualmente utiliza un motor basado en reglas (FAQ) definido en `data/site-content.ts`. La arquitectura en `hooks/useChatbot.ts` está diseñada para ser fácilmente reemplazable por una integración real con una API (como OpenAI o Claude) en el futuro, modificando únicamente la función `getResponse`.
+El sitio incluye un chatbot basado en reglas para responder preguntas frecuentes sobre horarios, ubicación, menú y pedidos. La lógica está separada en hooks y datos para facilitar futuras integraciones con IA real.
+
+## 📬 Contacto
+
+Si quieres trabajar sobre este proyecto o adaptarlo a otro negocio, puedes escribir al correo de contacto del negocio o usar el formulario incluido en la web.
+
+---
+
+Hecho with love for Café de Flores. ☕🌿
